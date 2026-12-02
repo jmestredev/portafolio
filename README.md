@@ -3,7 +3,7 @@
 Sitio de portafolio profesional: tres páginas estáticas, sin frameworks ni build, pensado para
 GitHub Pages.
 
-**En línea: https://anasheipanas.github.io/portafolio/**
+**En línea: https://jmestredev.github.io/portafolio/**
 
 - **Inicio** (`index.html`): presentación, proyectos, servicios, proceso, sobre mí y contacto.
 - **Caso: Jm's Distribuciones** (`trabajo/jms-distribuciones.html`): catálogo online con panel.
@@ -34,10 +34,10 @@ git init
 git add .
 git commit -m "Portafolio inicial"
 gh repo create portafolio --public --source=. --remote=origin --push
-gh api -X POST repos/AnasheiPanas/portafolio/pages -f "source[branch]=main" -f "source[path]=/"
+gh api -X POST repos/jmestredev/portafolio/pages -f "source[branch]=main" -f "source[path]=/"
 ```
 
-Queda en **https://anasheipanas.github.io/portafolio/** (puede tardar un minuto la primera vez).
+Queda en **https://jmestredev.github.io/portafolio/** (puede tardar un minuto la primera vez).
 
 **Opción B — a mano, desde la web:**
 

@@ -3,6 +3,8 @@
 Sitio de portafolio profesional: tres páginas estáticas, sin frameworks ni build, pensado para
 GitHub Pages.
 
+**En línea: https://anasheipanas.github.io/portafolio/**
+
 - **Inicio** (`index.html`): presentación, proyectos, servicios, proceso, sobre mí y contacto.
 - **Caso: Jm's Distribuciones** (`trabajo/jms-distribuciones.html`): catálogo online con panel.
 - **Caso: Widgets en vivo** (`trabajo/widgets-en-vivo.html`): interfaces HTML en tiempo real.

@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JM Panel — app de escritorio y APK · Jeremias Mestre</title>
+<meta name="description" content="App de Windows en Electron y APK de Android para gestionar los pedidos de la tienda: avisos nativos, bandeja del sistema, impresión de facturas y notificaciones push.">
+<link rel="canonical" href="https://anasheipanas.github.io/portafolio/trabajo/jm-panel.html">
+<meta name="theme-color" content="#0b2b22">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_AR">
+<meta property="og:title" content="JM Panel — pedidos en el escritorio y en el celular">
+<meta property="og:description" content="Una app de Windows que avisa cuando entra un pedido, imprime la factura y vive en la bandeja; y un APK de 1,4 MB con el panel en el bolsillo.">
+<meta property="og:image" content="https://anasheipanas.github.io/portafolio/assets/img/panel-pedidos.webp">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Saltar al contenido</a>
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="../index.html" aria-label="Jeremias Mestre — inicio">
+      <span class="brand__mark" aria-hidden="true">JM</span>
+      <span>
+        <span class="brand__name">Jeremias Mestre</span>
+        <span class="brand__role">Desarrollo web full-stack</span>
+      </span>
+    </a>
+
+    <nav aria-label="Principal">
+      <ul class="nav__links">
+        <li><a href="../index.html#proyectos">Proyectos</a></li>
+        <li><a href="../index.html#servicios">Servicios</a></li>
+        <li><a href="../index.html#proceso">Proceso</a></li>
+        <li><a href="../index.html#sobre-mi">Sobre mí</a></li>
+      </ul>
+    </nav>
+
+    <a class="btn btn--ghost nav__cta" href="../index.html#contacto">Hablemos <span class="arrow" aria-hidden="true">→</span></a>
+
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú">
+      <span></span>
+    </button>
+  </div>
+
+  <div class="nav__drawer" id="menu-movil">
+    <a href="../index.html#proyectos">Proyectos</a>
+    <a href="../index.html#servicios">Servicios</a>
+    <a href="../index.html#proceso">Proceso</a>
+    <a href="../index.html#sobre-mi">Sobre mí</a>
+    <a class="btn btn--amber" href="../index.html#contacto">Hablemos</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <article>
+    <header class="case-hero">
+      <div class="container">
+        <div class="case-hero__top">
+          <a class="case-hero__back" href="../index.html#proyectos"><span aria-hidden="true">←</span> Proyectos</a>
+          <span aria-hidden="true">/</span>
+          <span>Caso de estudio</span>
+        </div>
+
+        <h1>JM Panel</h1>
+        <p class="case-hero__lede">
+          La tienda ya vendía sola, pero el pedido llegaba a una pantalla que alguien tenía que
+          estar mirando. Construí una app de Windows que vive en la bandeja del sistema, avisa
+          cuando entra un pedido e imprime la factura; y un APK de Android de 1,4 MB para llevar
+          el panel en el bolsillo.
+        </p>
+
+        <dl class="case-meta">
+          <div>
+            <dt>Cliente</dt>
+            <dd>Jm's Distribuciones · San Juan</dd>
+          </div>
+          <div>
+            <dt>Año</dt>
+            <dd>2026</dd>
+          </div>
+          <div>
+            <dt>Rol</dt>
+            <dd>Diseño, desarrollo y publicación</dd>
+          </div>
+          <div>
+            <dt>Stack</dt>
+            <dd>Electron · Node · Android</dd>
+          </div>
+          <div>
+            <dt>Estado</dt>
+            <dd>En uso</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="container case-cover">
+        <figure class="cover-shot">
+          <div class="appframe">
+            <div class="appframe__bar" aria-hidden="true">
+              <span class="appframe__title"><span class="appframe__mark">JM</span> JM Panel — Pedidos</span>
+              <span class="appframe__controls">— □ ×</span>
+            </div>
+            <img src="../assets/img/panel-pedidos.webp" width="1408" height="864"
+                 alt="Ventana de JM Panel: menú lateral con Pedidos, Productos, Categorías y Configuración; cuatro tarjetas de resumen y la tabla de pedidos con estado y pago.">
+          </div>
+          <figcaption><b>JM Panel.</b> Bandeja, resumen del día y tabla de pedidos con impresión a un clic. Captura con datos de demostración.</figcaption>
+        </figure>
+      </div>
+    </header>
+
+    <div class="container section--tight">
+      <div class="case-body">
+        <aside class="case-side" aria-label="Contenido del caso">
+          <p class="case-side__title">En esta página</p>
+          <ol>
+            <li><a href="#problema">El problema</a></li>
+            <li><a href="#escritorio">La app de escritorio</a></li>
+            <li><a href="#pedido">El pedido completo</a></li>
+            <li><a href="#android">El APK</a></li>
+            <li><a href="#decisiones">Decisiones técnicas</a></li>
+            <li><a href="#resultados">Resultados</a></li>
+            <li><a href="#aprendizajes">Lo que haría distinto</a></li>
+          </ol>
+        </aside>
+
+        <div class="case-content">
+
+          <section class="case-block" id="problema">
+            <h2>El problema</h2>
+            <p>
+              El sitio guardaba cada pedido y el panel web lo mostraba, pero nadie se entera si no
+              está mirando esa pestaña. El dueño pasa el día en el local, no frente al navegador:
+              un pedido que entra a las 10 y se ve a las 13 es un cliente que ya compró en otro
+              lado.
+            </p>
+            <p>
+              La app tenía que resolver tres cosas —<strong>avisar</strong>,
+              <strong>mostrar el pedido completo</strong> y <strong>dejarlo impreso</strong>— sin
+              pedirle al dueño que aprenda otra herramienta. Si no era más rápida que el panel web,
+              no la iba a abrir nunca.
+            </p>
+            <p class="note">
+              Es el mismo backend del sitio, sin tocarlo: la app es un cliente más de la API.
+              Lo que cambia es dónde y cómo se usa.
+            </p>
+          </section>
+
+          <section class="case-block" id="escritorio">
+            <h2>La app de escritorio</h2>
+            <p>
+              Una aplicación nativa para Windows hecha con Electron. Se conecta con la URL del
+              servidor y las credenciales de administrador, y desde ahí se queda escuchando en
+              segundo plano.
+            </p>
+
+            <div class="feature-grid">
+              <div class="feature">
+                <h4>Avisos que no se pierden</h4>
+                <p>Notificación nativa de Windows cuando entra un pedido, con el número y el total. Se activan o desactivan desde la app, el menú o la bandeja.</p>
+              </div>
+              <div class="feature">
+                <h4>Contador en la bandeja</h4>
+                <p>El ícono del reloj de Windows muestra cuántos pedidos hay pendientes: del 1 al 9, y «9+» de ahí en adelante.</p>
+              </div>
+              <div class="feature">
+                <h4>Pedidos, productos y categorías</h4>
+                <p>Listado nativo con búsqueda, filtros y detalle. Productos y categorías se abren embebidos desde el panel web, con la sesión compartida.</p>
+              </div>
+              <div class="feature">
+                <h4>Impresión de facturas</h4>
+                <p>Imprime el comprobante del pedido, con vista previa previa. Si la vista del panel web no está disponible, arma la factura localmente.</p>
+              </div>
+            </div>
+
+            <h3>Qué pasa cuando entra un pedido</h3>
+            <div class="flow">
+              <div class="flow__step">
+                <p class="flow__n">01</p>
+                <p class="flow__t">Entra el pedido</p>
+                <p class="flow__d">El cliente confirma en el sitio y el pedido queda pendiente.</p>
+              </div>
+              <div class="flow__step">
+                <p class="flow__n">02</p>
+                <p class="flow__t">La app consulta</p>
+                <p class="flow__d">Cada 60 segundos pregunta por el último pendiente.</p>
+              </div>
+              <div class="flow__step">
+                <p class="flow__n">03</p>
+                <p class="flow__t">Avisa</p>
+                <p class="flow__d">Notificación de Windows y contador en la bandeja.</p>
+              </div>
+              <div class="flow__step">
+                <p class="flow__n">04</p>
+                <p class="flow__t">Se imprime</p>
+                <p class="flow__d">Detalle completo y factura en un clic, sin abrir el navegador.</p>
+              </div>
+            </div>
+
+            <p class="note">
+              Al cerrar la ventana la app no se cierra: queda en la bandeja del sistema, que es
+              donde tiene que estar para seguir avisando.
+            </p>
+          </section>
+
+          <section class="case-block" id="pedido">
+            <h2>El pedido completo</h2>
+            <p>
+              El detalle se abre al costado sin perder la lista de atrás: cliente, teléfono,
+              dirección de entrega, forma de pago, notas y el desglose de productos con cantidades,
+              precios y subtotales. Desde ahí mismo se imprime o se abre el panel web completo.
+            </p>
+
+            <figure class="cover-shot">
+              <div class="appframe">
+                <div class="appframe__bar" aria-hidden="true">
+                  <span class="appframe__title"><span class="appframe__mark">JM</span> JM Panel — PED-2026-00148</span>
+                  <span class="appframe__controls">— □ ×</span>
+                </div>
+                <img src="../assets/img/panel-detalle.webp" width="1408" height="864" loading="lazy"
+                     alt="Detalle del pedido: datos del cliente y de entrega, notas, tabla de productos con subtotales y el total, y botones para imprimir factura o ver vista previa.">
+              </div>
+              <figcaption><b>Detalle del pedido.</b> Todo lo que hace falta para prepararlo y cobrarlo. Captura con datos de demostración.</figcaption>
+            </figure>
+          </section>
+
+          <section class="case-block" id="android">
+            <h2>El APK</h2>
+            <p>
+              Para el celular no hice una segunda app. El panel se empaquetó como
+              <strong>Trusted Web Activity</strong>: una app de Android que abre el sitio del panel
+              a pantalla completa con Chrome, sin barra de direcciones, y comparte sesión, datos y
+              notificaciones.
+            </p>
+
+            <div class="appblock">
+              <img src="../assets/img/icono-jm-panel.webp" width="320" height="320" loading="lazy"
+                   alt="Ícono de la aplicación JM Panel: monograma JM en crema sobre verde oscuro.">
+              <div>
+                <p>
+                  El resultado pesa <strong>1,4 MB</strong>, contra los 88 MB del instalador de
+                  Windows, porque no duplica ni el panel ni el motor del navegador. Cuando el panel
+                  web cambia, el APK cambia solo: no hay que volver a publicarlo.
+                </p>
+                <p>
+                  Para que se abra sin barra de direcciones, el teléfono verifica el dominio con un
+                  archivo <code>assetlinks.json</code> firmado por la misma clave que el APK. Si la
+                  verificación falla, la app sigue funcionando, pero se ve la barra del navegador.
+                </p>
+              </div>
+            </div>
+
+            <div class="installers">
+              <div class="installer">
+                <p class="installer__k">Windows</p>
+                <p class="installer__v">Instalador</p>
+                <p class="installer__d">88 MB · NSIS, con accesos y desinstalador</p>
+              </div>
+              <div class="installer">
+                <p class="installer__k">Windows</p>
+                <p class="installer__v">Portable</p>
+                <p class="installer__d">81 MB · sin instalar, ideal para probar</p>
+              </div>
+              <div class="installer">
+                <p class="installer__k">Android</p>
+                <p class="installer__v">APK</p>
+                <p class="installer__d">1,4 MB · Android 7 o superior</p>
+              </div>
+            </div>
+
+            <h3>Notificaciones con la app cerrada</h3>
+            <p>
+              El aviso no depende de que el panel esté abierto: se suscribe el dispositivo con
+              <strong>Web Push</strong> y un service worker, y el servidor manda la notificación
+              apenas se crea el pedido. Funciona igual en el celular y en la app de Windows.
+            </p>
+            <figure class="cover-shot">
+              <img src="../assets/img/push-tarjeta.webp" width="1100" height="215" loading="lazy"
+                   alt="Tarjeta de configuración del panel: «Notificaciones en el teléfono», con el botón para activar las notificaciones en el dispositivo.">
+              <figcaption><b>Activación desde el panel.</b> Un botón suscribe el dispositivo; el permiso lo pide Android o Windows.</figcaption>
+            </figure>
+          </section>
+
+          <section class="case-block" id="decisiones">
+            <h2>Decisiones técnicas</h2>
+            <p>
+              Cuatro decisiones explican casi todo el comportamiento de la app. Ninguna es obvia y
+              las cuatro se tomaron por algo que ya había salido mal.
+            </p>
+
+            <dl class="decisions">
+              <div class="decision">
+                <dt>El sondeo arranca con línea base</dt>
+                <dd>
+                  Al conectar, la app toma el pedido pendiente más nuevo como punto de partida y no
+                  avisa los anteriores. Desde ahí, cada número nuevo dispara una notificación. Sin
+                  esa regla, abrir la app un lunes te despertaría con cuarenta pedidos de la semana
+                  pasada.
+                </dd>
+              </div>
+              <div class="decision">
+                <dt>La contraseña nunca se guarda</dt>
+                <dd>
+                  El JWT se cifra con <code>safeStorage</code> (DPAPI en Windows) y no llega al
+                  renderer. La ventana corre con <code>contextIsolation</code>,
+                  <code>nodeIntegration: false</code> y <code>sandbox</code>; el preload expone
+                  funciones concretas por <code>contextBridge</code>, no el objeto de Electron.
+                </dd>
+              </div>
+              <div class="decision">
+                <dt>La impresión tiene plan B</dt>
+                <dd>
+                  La app abre la vista de impresión del panel web y llama a
+                  <code>webContents.print()</code>. Si esa ruta no existe o redirige, genera una
+                  factura local con los datos del pedido y la imprime igual: la impresión no depende
+                  de una pantalla que puede no estar.
+                </dd>
+              </div>
+              <div class="decision">
+                <dt>Android sin una línea de código nativo</dt>
+                <dd>
+                  El APK se generó con Bubblewrap y se firmó con su propia clave. No hay pantallas
+                  propias: declara el dominio como confiable mediante <code>assetlinks.json</code> y
+                  Chrome lo abre a pantalla completa. Menos código, menos cosas que se rompan.
+                </dd>
+              </div>
+            </dl>
+          </section>
+
+          <section class="case-block" id="resultados">
+            <h2>Resultados</h2>
+            <p>
+              La app la usa el dueño del local todos los días. Estos son los números del proyecto.
+            </p>
+
+            <div class="stats">
+              <div class="stat">
+                <p class="stat__n">3</p>
+                <p class="stat__l">formatos: instalador, portable y APK</p>
+              </div>
+              <div class="stat">
+                <p class="stat__n">1,4 MB</p>
+                <p class="stat__l">pesa el APK de Android</p>
+              </div>
+              <div class="stat">
+                <p class="stat__n">1 min</p>
+                <p class="stat__l">es el máximo entre que entra el pedido y suena el aviso</p>
+              </div>
+              <div class="stat">
+                <p class="stat__n">1 clic</p>
+                <p class="stat__l">para tener la factura impresa</p>
+              </div>
+            </div>
+
+            <p class="note">
+              La app incluye un modo de verificación (<code>npm run smoke</code>) que comprueba el
+              servidor, el login, la API de pedidos y el cifrado del token antes de entregar una
+              versión. Corre sin ventana visible y devuelve un código de salida.
+            </p>
+          </section>
+
+          <section class="case-block" id="aprendizajes">
+            <h2>Lo que haría distinto</h2>
+            <ul class="plain">
+              <li>
+                <strong>El sondeo cada 60 segundos es simple, pero es sondeo.</strong> Con un
+                backend serverless, cada consulta despierta una función. Si el volumen creciera, lo
+                cambiaría por un aviso desde el servidor o por un intervalo que se adapte: rápido
+                cuando hay movimiento, lento cuando no.
+              </li>
+              <li>
+                <strong>El instalador no está firmado.</strong> Windows muestra SmartScreen la
+                primera vez que se abre. Una firma de código tiene un costo anual, pero para un
+                cliente que lo va a instalar en la PC del local, vale la pena.
+              </li>
+            </ul>
+          </section>
+
+          <div class="case-nav">
+            <a href="jms-distribuciones.html">
+              <span class="k">Proyecto anterior</span>
+              <span class="v">← Jm's Distribuciones</span>
+            </a>
+            <a class="case-nav__next" href="../index.html#contacto">
+              <span class="k">Siguiente paso</span>
+              <span class="v">Hablemos →</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <section class="section section--ink">
+    <div class="container contact">
+      <div>
+        <p class="eyebrow">Contacto</p>
+        <h2>¿Tenés un panel que debería avisar solo?</h2>
+        <p class="contact__lede">
+          Si tu sistema funciona pero nadie se entera de lo que pasa, el problema no es el sistema:
+          es cómo te avisa. Eso también es desarrollo.
+        </p>
+        <div class="contact__actions">
+          <a class="btn btn--amber" href="https://wa.me/5492644196315?text=Hola%20Jeremias%2C%20vi%20el%20caso%20de%20JM%20Panel%20y%20quiero%20algo%20parecido." target="_blank" rel="noopener">Hablemos por WhatsApp</a>
+          <a class="btn btn--ghost" href="mailto:JeremiasMestre1023@gmail.com?subject=Consulta%20por%20una%20app%20de%20escritorio">Mandar un mail</a>
+        </div>
+      </div>
+      <div class="contact__card">
+        <div class="contact__row">
+          <span class="k">Email</span>
+          <a class="v" href="mailto:JeremiasMestre1023@gmail.com">JeremiasMestre1023@gmail.com</a>
+        </div>
+        <div class="contact__row">
+          <span class="k">WhatsApp</span>
+          <a class="v" href="https://wa.me/5492644196315" target="_blank" rel="noopener">+54 9 264 419-6315</a>
+        </div>
+        <div class="contact__row">
+          <span class="k">GitHub</span>
+          <a class="v" href="https://github.com/AnasheiPanas" target="_blank" rel="noopener">AnasheiPanas ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>© <span data-year>2026</span> Jeremias Mestre. Hecho a mano con HTML, CSS y JavaScript.</p>
+    <p>
+      <a href="../index.html">Inicio</a> ·
+      <a href="jms-distribuciones.html">Jm's Distribuciones</a> ·
+      <a href="https://github.com/AnasheiPanas" target="_blank" rel="noopener">GitHub</a>
+    </p>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

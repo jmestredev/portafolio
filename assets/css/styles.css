@@ -75,6 +75,17 @@ h1, h2, h3, h4 {
 
 p { text-wrap: pretty; }
 
+code {
+  font-family: var(--font-mono);
+  font-size: .85em;
+  background: #efe9da;
+  border: 1px solid #e3dcc9;
+  border-radius: 4px;
+  padding: .08em .38em;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
 ::selection { background: var(--amber-2); color: var(--ink); }
 
 :focus-visible {
@@ -1097,6 +1108,110 @@ p { text-wrap: pretty; }
   margin-top: 22px;
 }
 
+/* --- Marco de aplicación de escritorio ---------------------------------- */
+.appframe {
+  border-radius: 12px;
+  border: 1px solid rgba(11, 43, 34, .18);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  background: var(--paper);
+}
+.appframe__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 14px;
+  background: #0f3229;
+  color: #cfe0d7;
+  font-size: .7rem;
+  letter-spacing: .02em;
+}
+.appframe__title { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+.appframe__mark {
+  display: grid;
+  place-items: center;
+  width: 18px; height: 18px;
+  border-radius: 4px;
+  background: var(--amber);
+  color: #23180a;
+  font-size: .58rem;
+  font-weight: 700;
+}
+.appframe__controls { display: inline-flex; gap: 15px; opacity: .65; font-size: .78rem; line-height: 1; }
+.appframe img { display: block; width: 100%; }
+
+/* --- Flujo de un pedido -------------------------------------------------- */
+.flow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 26px;
+  border-block: 1px solid var(--line);
+}
+.flow__step {
+  position: relative;
+  padding: 20px 18px 22px;
+  border-right: 1px solid var(--line);
+}
+.flow__step:last-child { border-right: 0; }
+.flow__n {
+  font-family: var(--font-mono);
+  font-size: .68rem;
+  letter-spacing: .12em;
+  color: var(--amber-ink);
+}
+.flow__t { margin-top: 8px; font-weight: 600; font-size: .93rem; color: var(--ink); }
+.flow__d { margin-top: 4px; font-size: .8rem; color: var(--muted); line-height: 1.5; }
+.flow__step::after {
+  content: "→";
+  position: absolute;
+  right: -8px;
+  top: 24px;
+  padding: 0 3px;
+  background: var(--cream);
+  color: var(--line-strong);
+  font-size: .8rem;
+}
+.flow__step:last-child::after { content: none; }
+
+/* --- Instaladores -------------------------------------------------------- */
+.installers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 22px;
+}
+.installer {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+  background: var(--paper);
+}
+.installer__k {
+  font-size: .66rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 600;
+}
+.installer__v {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--ink);
+  margin-top: 6px;
+}
+.installer__d { font-size: .78rem; color: var(--muted); margin-top: 2px; }
+
+/* --- Bloque de app con icono --------------------------------------------- */
+.appblock {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+  margin-top: 26px;
+}
+.appblock img { width: 96px; height: 96px; border-radius: 22px; }
+
 .case-nav {
   display: flex;
   flex-wrap: wrap;
@@ -1195,6 +1310,12 @@ p { text-wrap: pretty; }
 
   .services, .feature-grid, .stats { grid-template-columns: 1fr; }
   .process { grid-template-columns: 1fr; gap: 22px; }
+  .flow { grid-template-columns: 1fr 1fr; }
+  .flow__step:nth-child(2n) { border-right: 0; }
+  .flow__step:nth-child(2n)::after { content: none; }
+  .installers { grid-template-columns: 1fr; }
+  .appblock { grid-template-columns: 76px minmax(0, 1fr); gap: 16px; }
+  .appblock img { width: 76px; height: 76px; border-radius: 18px; }
   .gallery--two { grid-template-columns: 1fr; }
   .decision { grid-template-columns: 1fr; gap: 6px; padding: 18px 0; }
   .case-meta { grid-template-columns: 1fr 1fr; }

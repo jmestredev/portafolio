@@ -7,7 +7,7 @@ GitHub Pages.
 
 - **Inicio** (`index.html`): presentación, proyectos, servicios, proceso, sobre mí y contacto.
 - **Caso: Jm's Distribuciones** (`trabajo/jms-distribuciones.html`): catálogo online con panel.
-- **Caso: Widgets en vivo** (`trabajo/widgets-en-vivo.html`): interfaces HTML en tiempo real.
+- **Caso: JM Panel** (`trabajo/jm-panel.html`): app de escritorio en Electron y APK de Android.
 
 ## Ver el sitio en local
 

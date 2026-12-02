@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jeremias Mestre — Desarrollo web full-stack</title>
+<meta name="description" content="Diseño y desarrollo sitios web completos: catálogo online, carrito, pedidos y panel de administración. React, Node y PostgreSQL. San Juan, Argentina.">
+<link rel="canonical" href="https://anasheipanas.github.io/portafolio/">
+<meta name="author" content="Jeremias Mestre">
+<meta name="theme-color" content="#0b2b22">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="Jeremias Mestre">
+<meta property="og:title" content="Jeremias Mestre — Desarrollo web full-stack">
+<meta property="og:description" content="Sitios web completos: catálogo, carrito, pedidos y panel de administración. Casos reales, en producción.">
+<meta property="og:url" content="https://anasheipanas.github.io/portafolio/">
+<meta property="og:image" content="https://anasheipanas.github.io/portafolio/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Saltar al contenido</a>
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html" aria-label="Jeremias Mestre — inicio">
+      <span class="brand__mark" aria-hidden="true">JM</span>
+      <span>
+        <span class="brand__name">Jeremias Mestre</span>
+        <span class="brand__role">Desarrollo web full-stack</span>
+      </span>
+    </a>
+
+    <nav aria-label="Principal">
+      <ul class="nav__links">
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#proceso">Proceso</a></li>
+        <li><a href="#sobre-mi">Sobre mí</a></li>
+      </ul>
+    </nav>
+
+    <a class="btn btn--ghost nav__cta" href="#contacto">Hablemos <span class="arrow" aria-hidden="true">→</span></a>
+
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú">
+      <span></span>
+    </button>
+  </div>
+
+  <div class="nav__drawer" id="menu-movil">
+    <a href="#proyectos">Proyectos</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#proceso">Proceso</a>
+    <a href="#sobre-mi">Sobre mí</a>
+    <a class="btn btn--amber" href="#contacto">Hablemos</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow">Disponible para nuevos proyectos</p>
+        <h1>Sitios web que se ven bien y, sobre todo, <em>venden</em>.</h1>
+        <p class="hero__lede">
+          Soy Jeremias Mestre, desarrollador web full-stack. Construyo sitios completos
+          —catálogo, carrito, pedidos y panel de administración— y me ocupo de todo:
+          desde la primera reunión hasta el día que el sitio sale online.
+        </p>
+        <div class="hero__actions">
+          <a class="btn" href="#proyectos">Ver los proyectos <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="https://wa.me/5492644196315?text=Hola%20Jeremias%2C%20vi%20tu%20portafolio%20y%20quer%C3%ADa%20consultarte%20por%20un%20proyecto." target="_blank" rel="noopener">Hablemos por WhatsApp</a>
+        </div>
+        <p class="hero__meta">
+          <span><i class="dot" aria-hidden="true"></i> Un proyecto en producción</span>
+          <span>San Juan, Argentina</span>
+          <span>Respuesta en el día</span>
+        </p>
+      </div>
+
+      <div class="hero__visual">
+        <figure class="browser hero__browser">
+          <div class="browser__bar" aria-hidden="true">
+            <span class="browser__dots"><i></i><i></i><i></i></span>
+            <span class="browser__url">jms-distribuciones.vercel.app</span>
+          </div>
+          <img class="browser__shot" src="assets/img/tienda-home.webp" width="1440" height="1100"
+               alt="Portada del catálogo online de Jm's Distribuciones, con el título «Todo lo que tu negocio necesita, en un solo lugar».">
+        </figure>
+
+        <figure class="hero__phone phone">
+          <img src="assets/img/tienda-mobile.webp" width="780" height="1688" alt="La misma portada vista en un celular.">
+        </figure>
+
+        <p class="hero__badge"><i class="pulse" aria-hidden="true"></i> En vivo · 434 productos</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="stack-strip">
+    <div class="container stack-strip__inner">
+      <span class="stack-strip__label">Con qué trabajo</span>
+      <ul>
+        <li>React</li>
+        <li>TypeScript</li>
+        <li>Node.js</li>
+        <li>PostgreSQL</li>
+        <li>Tailwind CSS</li>
+        <li>Prisma</li>
+        <li>Vercel</li>
+        <li>Git</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Proyectos -->
+  <section class="section" id="proyectos">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Trabajo seleccionado</p>
+          <h2>Dos proyectos, dos problemas distintos.</h2>
+        </div>
+        <p>
+          Uno es una tienda real que hoy recibe pedidos todos los días. El otro, una interfaz
+          que se actualiza en vivo mientras se juega una partida.
+        </p>
+      </div>
+
+      <div class="work-grid">
+        <a class="work-card reveal" href="trabajo/jms-distribuciones.html">
+          <div class="work-card__media">
+            <img src="assets/img/tienda-home.webp" width="1440" height="1100" loading="lazy"
+                 alt="Inicio de Jm's Distribuciones: hero verde con el catálogo y productos destacados.">
+          </div>
+          <div class="work-card__body">
+            <p class="work-card__index">01 — Cliente · 2026</p>
+            <h3>Jm's Distribuciones</h3>
+            <p class="work-card__desc">
+              Catálogo online con carrito, pedidos por WhatsApp y un panel para cargar productos,
+              precios y fotos sin depender de nadie. 434 productos publicados.
+            </p>
+            <div class="work-card__foot">
+              <ul class="work-card__tags">
+                <li class="tag">React</li>
+                <li class="tag">Node</li>
+                <li class="tag">PostgreSQL</li>
+                <li class="tag">Vercel</li>
+              </ul>
+              <span class="work-card__go">Ver el caso <span aria-hidden="true">→</span></span>
+            </div>
+          </div>
+        </a>
+
+        <a class="work-card reveal" href="trabajo/widgets-en-vivo.html">
+          <div class="work-card__media">
+            <img src="assets/img/overlay-partida.webp" width="1600" height="900" loading="lazy"
+                 alt="Overlay de marcador en vivo: dos columnas con los cinco jugadores de cada equipo, KDA, farmeo e ítems.">
+          </div>
+          <div class="work-card__body">
+            <p class="work-card__index">02 — Proyecto propio · 2026</p>
+            <h3>Widgets en vivo</h3>
+            <p class="work-card__desc">
+              Dos pantallas que muestran la partida de League of Legends mientras se juega:
+              pick &amp; ban con temporizador y el marcador completo, en HTML, CSS y JavaScript puro.
+            </p>
+            <div class="work-card__foot">
+              <ul class="work-card__tags">
+                <li class="tag">HTML</li>
+                <li class="tag">CSS</li>
+                <li class="tag">JavaScript</li>
+              </ul>
+              <span class="work-card__go">Ver el caso <span aria-hidden="true">→</span></span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Servicios -->
+  <section class="section section--paper" id="servicios">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Servicios</p>
+          <h2>Qué puedo hacer por tu negocio.</h2>
+        </div>
+        <p>
+          Desde una landing de una sola página hasta un sistema con usuarios, pedidos y
+          administración. Siempre con el mismo criterio: que se entienda, que cargue rápido
+          y que lo puedas manejar vos.
+        </p>
+      </div>
+
+      <div class="services">
+        <article class="service reveal">
+          <span class="service__num">01</span>
+          <h3>Catálogo y tienda online</h3>
+          <p>Productos, categorías, fotos, precios y stock. Carrito y checkout sin registro obligatorio.</p>
+          <ul class="service__list">
+            <li>Búsqueda, filtros y orden</li>
+            <li>Ofertas y productos destacados</li>
+            <li>Pedido por WhatsApp</li>
+          </ul>
+        </article>
+
+        <article class="service reveal">
+          <span class="service__num">02</span>
+          <h3>Panel de administración</h3>
+          <p>Para que cargues todo vos, sin llamar a nadie ni tocar una planilla.</p>
+          <ul class="service__list">
+            <li>Alta y edición de productos</li>
+            <li>Pedidos, estados y comprobantes</li>
+            <li>Usuarios con permisos</li>
+          </ul>
+        </article>
+
+        <article class="service reveal">
+          <span class="service__num">03</span>
+          <h3>Landing pages</h3>
+          <p>Una sola página que explica, convence y convierte. Ideal para campañas y lanzamientos.</p>
+          <ul class="service__list">
+            <li>Diseño a medida</li>
+            <li>Formularios y WhatsApp</li>
+            <li>Medición de visitas</li>
+          </ul>
+        </article>
+
+        <article class="service reveal">
+          <span class="service__num">04</span>
+          <h3>Sitios institucionales</h3>
+          <p>Quién sos, qué hacés y cómo te contactan. Rápido, accesible y bien posicionado.</p>
+          <ul class="service__list">
+            <li>Contenido editable</li>
+            <li>SEO técnico y sitemap</li>
+            <li>Adaptado a celular</li>
+          </ul>
+        </article>
+
+        <article class="service reveal">
+          <span class="service__num">05</span>
+          <h3>Integraciones</h3>
+          <p>El sitio conectado con las herramientas que ya usás.</p>
+          <ul class="service__list">
+            <li>WhatsApp y notificaciones push</li>
+            <li>Pagos y facturación</li>
+            <li>Mails, planillas y APIs</li>
+          </ul>
+        </article>
+
+        <article class="service reveal">
+          <span class="service__num">06</span>
+          <h3>Mantenimiento y mejoras</h3>
+          <p>El sitio no termina el día que se publica.</p>
+          <ul class="service__list">
+            <li>Respaldos automáticos</li>
+            <li>Velocidad y accesibilidad</li>
+            <li>Ajustes de diseño y contenido</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proceso -->
+  <section class="section" id="proceso">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Cómo trabajo</p>
+          <h2>Cuatro pasos, sin sorpresas.</h2>
+        </div>
+        <p>
+          Podés ver avances en cada etapa y cambiar cosas antes de que estén terminadas.
+          Nadie debería enterarse del resultado el día que se publica.
+        </p>
+      </div>
+
+      <div class="process">
+        <article class="step reveal">
+          <span class="step__num">01</span>
+          <h3>Relevamiento</h3>
+          <p>Entiendo el negocio, quién carga el contenido y qué tiene que pasar para que el sitio sirva de verdad.</p>
+        </article>
+        <article class="step reveal">
+          <span class="step__num">02</span>
+          <h3>Diseño</h3>
+          <p>Defino estructura y estilo sobre pantallas reales. Lo ves funcionando antes de que se programe.</p>
+        </article>
+        <article class="step reveal">
+          <span class="step__num">03</span>
+          <h3>Desarrollo</h3>
+          <p>Frontend, backend y base de datos, por etapas. Cada entrega la probás y me marcás lo que falta.</p>
+        </article>
+        <article class="step reveal">
+          <span class="step__num">04</span>
+          <h3>Puesta online</h3>
+          <p>Dominio, HTTPS, respaldos y una capacitación corta para que lo manejes con independencia.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sobre mí -->
+  <section class="section section--paper" id="sobre-mi">
+    <div class="container about">
+      <div>
+        <p class="eyebrow">Sobre mí</p>
+        <h2 class="about__title">Trabajo solo, de punta a punta.</h2>
+        <div class="skills" aria-label="Tecnologías que uso">
+          <span>React 19</span>
+          <span>TypeScript</span>
+          <span>Tailwind CSS</span>
+          <span>Node.js</span>
+          <span>Express</span>
+          <span>PostgreSQL</span>
+          <span>Prisma</span>
+          <span>Vite</span>
+          <span>Git</span>
+          <span>HTML / CSS</span>
+          <span>JavaScript</span>
+          <span>Vercel</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="about__body">
+          <p>
+            Soy de San Juan. Empecé armando herramientas para mí y terminé construyendo el
+            sistema que usa todos los días un comercio real: catálogo, pedidos, panel,
+            notificaciones y respaldos automáticos.
+          </p>
+          <p>
+            Me interesa resolver cosas concretas —que el cliente encuentre el producto, que el
+            pedido llegue, que cargar una foto no sea un dolor de cabeza— y no solo que la
+            página se vea linda. En realidad, las dos cosas.
+          </p>
+          <p>
+            Si tu proyecto necesita algo que no está en mi lista, lo aprendo. Es parte del
+            trabajo y es la parte que más disfruto.
+          </p>
+        </div>
+
+        <dl class="about__facts">
+          <div class="fact">
+            <dt>Base</dt>
+            <dd>San Juan, Argentina</dd>
+          </div>
+          <div class="fact">
+            <dt>Modalidad</dt>
+            <dd>Remoto o presencial</dd>
+          </div>
+          <div class="fact">
+            <dt>Idiomas</dt>
+            <dd>Español · Inglés técnico</dd>
+          </div>
+          <div class="fact">
+            <dt>Respuesta</dt>
+            <dd>En el día</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section class="section section--ink" id="contacto">
+    <div class="container contact">
+      <div>
+        <p class="eyebrow">Contacto</p>
+        <h2>¿Armamos algo?</h2>
+        <p class="contact__lede">
+          Contame qué necesitás y te digo cómo lo encaro, cuánto tarda y cuánto sale.
+          Sin vueltas y sin compromiso.
+        </p>
+        <div class="contact__actions">
+          <a class="btn btn--amber" href="https://wa.me/5492644196315?text=Hola%20Jeremias%2C%20vi%20tu%20portafolio%20y%20quer%C3%ADa%20consultarte%20por%20un%20proyecto." target="_blank" rel="noopener">
+            Escribime por WhatsApp
+          </a>
+          <a class="btn btn--ghost" href="mailto:JeremiasMestre1023@gmail.com?subject=Consulta%20desde%20el%20portafolio">Mandar un mail</a>
+        </div>
+      </div>
+
+      <div class="contact__card">
+        <a class="contact__row" href="mailto:JeremiasMestre1023@gmail.com">
+          <span class="k">Email</span>
+          <span class="v">JeremiasMestre1023@gmail.com</span>
+        </a>
+        <a class="contact__row" href="https://wa.me/5492644196315" target="_blank" rel="noopener">
+          <span class="k">WhatsApp</span>
+          <span class="v">+54 9 264 419-6315</span>
+        </a>
+        <a class="contact__row" href="https://github.com/AnasheiPanas" target="_blank" rel="noopener">
+          <span class="k">GitHub</span>
+          <span class="v">AnasheiPanas <span aria-hidden="true">↗</span></span>
+        </a>
+        <div class="contact__row">
+          <span class="k">Ubicación</span>
+          <span class="v">San Juan, Argentina</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>© <span data-year>2026</span> Jeremias Mestre. Hecho a mano con HTML, CSS y JavaScript.</p>
+    <p>
+      <a href="trabajo/jms-distribuciones.html">Jm's Distribuciones</a> ·
+      <a href="trabajo/widgets-en-vivo.html">Widgets en vivo</a> ·
+      <a href="https://github.com/AnasheiPanas" target="_blank" rel="noopener">GitHub</a>
+    </p>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Jeremias Mestre",
+  "jobTitle": "Desarrollador web full-stack",
+  "email": "mailto:JeremiasMestre1023@gmail.com",
+  "telephone": "+5492644196315",
+  "url": "https://anasheipanas.github.io/portafolio/",
+  "address": { "@type": "PostalAddress", "addressLocality": "San Juan", "addressCountry": "AR" },
+  "knowsAbout": ["React", "Node.js", "PostgreSQL", "Desarrollo web", "Diseño web"],
+  "sameAs": ["https://github.com/AnasheiPanas"]
+}
+</script>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>

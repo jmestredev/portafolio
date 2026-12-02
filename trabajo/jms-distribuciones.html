@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jm's Distribuciones — caso de estudio · Jeremias Mestre</title>
+<meta name="description" content="Cómo construí el catálogo online de Jm's Distribuciones: 434 productos, carrito, pedidos por WhatsApp, panel de administración y respaldos automáticos.">
+<link rel="canonical" href="https://anasheipanas.github.io/portafolio/trabajo/jms-distribuciones.html">
+<meta name="theme-color" content="#0b2b22">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_AR">
+<meta property="og:title" content="Jm's Distribuciones — catálogo online y panel de administración">
+<meta property="og:description" content="434 productos, pedidos por WhatsApp y un panel que el cliente maneja solo. Caso de estudio completo.">
+<meta property="og:image" content="https://anasheipanas.github.io/portafolio/assets/img/tienda-home.webp">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Saltar al contenido</a>
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="../index.html" aria-label="Jeremias Mestre — inicio">
+      <span class="brand__mark" aria-hidden="true">JM</span>
+      <span>
+        <span class="brand__name">Jeremias Mestre</span>
+        <span class="brand__role">Desarrollo web full-stack</span>
+      </span>
+    </a>
+
+    <nav aria-label="Principal">
+      <ul class="nav__links">
+        <li><a href="../index.html#proyectos">Proyectos</a></li>
+        <li><a href="../index.html#servicios">Servicios</a></li>
+        <li><a href="../index.html#proceso">Proceso</a></li>
+        <li><a href="../index.html#sobre-mi">Sobre mí</a></li>
+      </ul>
+    </nav>
+
+    <a class="btn btn--ghost nav__cta" href="../index.html#contacto">Hablemos <span class="arrow" aria-hidden="true">→</span></a>
+
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú">
+      <span></span>
+    </button>
+  </div>
+
+  <div class="nav__drawer" id="menu-movil">
+    <a href="../index.html#proyectos">Proyectos</a>
+    <a href="../index.html#servicios">Servicios</a>
+    <a href="../index.html#proceso">Proceso</a>
+    <a href="../index.html#sobre-mi">Sobre mí</a>
+    <a class="btn btn--amber" href="../index.html#contacto">Hablemos</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <article>
+    <header class="case-hero">
+      <div class="container">
+        <div class="case-hero__top">
+          <a class="case-hero__back" href="../index.html#proyectos"><span aria-hidden="true">←</span> Proyectos</a>
+          <span aria-hidden="true">/</span>
+          <span>Caso de estudio</span>
+        </div>
+
+        <h1>Jm's Distribuciones</h1>
+        <p class="case-hero__lede">
+          Un catálogo de 434 productos que vivía en una plataforma de terceros y se cerraba por
+          WhatsApp. Lo convertí en un sitio propio, con carrito, pedidos online y un panel que
+          el dueño maneja sin ayuda.
+        </p>
+
+        <dl class="case-meta">
+          <div>
+            <dt>Cliente</dt>
+            <dd>Jm's Distribuciones · San Juan</dd>
+          </div>
+          <div>
+            <dt>Año</dt>
+            <dd>2026</dd>
+          </div>
+          <div>
+            <dt>Rol</dt>
+            <dd>Diseño, frontend, backend y despliegue</dd>
+          </div>
+          <div>
+            <dt>Stack</dt>
+            <dd>React · Express · PostgreSQL</dd>
+          </div>
+          <div>
+            <dt>Estado</dt>
+            <dd><a href="https://jms-distribuciones.vercel.app" target="_blank" rel="noopener">En vivo ↗</a></dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="container case-cover">
+        <figure class="browser">
+          <div class="browser__bar" aria-hidden="true">
+            <span class="browser__dots"><i></i><i></i><i></i></span>
+            <span class="browser__url">jms-distribuciones.vercel.app</span>
+          </div>
+          <img class="browser__shot" src="../assets/img/tienda-home.webp" width="1440" height="1100"
+               alt="Portada del sitio: fondo verde, título «Todo lo que tu negocio necesita, en un solo lugar» y datos de contacto.">
+        </figure>
+      </div>
+    </header>
+
+    <div class="container section--tight">
+      <div class="case-body">
+        <aside class="case-side" aria-label="Contenido del caso">
+          <p class="case-side__title">En esta página</p>
+          <ol>
+            <li><a href="#punto-de-partida">El punto de partida</a></li>
+            <li><a href="#que-construi">Qué construí</a></li>
+            <li><a href="#recorrido">El sitio por dentro</a></li>
+            <li><a href="#decisiones">Decisiones técnicas</a></li>
+            <li><a href="#resultados">Resultados</a></li>
+            <li><a href="#aprendizajes">Lo que haría distinto</a></li>
+          </ol>
+        </aside>
+
+        <div class="case-content">
+
+          <section class="case-block" id="punto-de-partida">
+            <h2>El punto de partida</h2>
+            <p>
+              Jm's Distribuciones es un distribuidor mayorista y minorista de golosinas, bebidas
+              y productos de almacén, con una línea completa libre de gluten. El catálogo pasaba
+              los 400 productos y vivía en una plataforma de catálogo de terceros: los datos y las
+              fotos estaban fuera de su control y cada venta se cerraba a mano por WhatsApp.
+            </p>
+            <p>
+              La necesidad no era solo «una página linda». Era poder publicar un producto nuevo
+              sin depender de nadie, que el cliente armara el pedido solo y que el pedido llegara
+              completo —no repartido en siete mensajes sueltos—.
+            </p>
+            <div class="feature-grid">
+              <div class="feature">
+                <h4>Publicar sin fricción</h4>
+                <p>Alta de productos con foto, precio, oferta y SKU desde el navegador, sin tocar la base ni pedir ayuda.</p>
+              </div>
+              <div class="feature">
+                <h4>Pedidos completos</h4>
+                <p>Carrito y checkout que generan un pedido con número y detalle, no una conversación que hay que reconstruir.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="case-block" id="que-construi">
+            <h2>Qué construí</h2>
+            <p>
+              Un sitio y un panel, servidos por el mismo proyecto: React y Tailwind en el
+              frontend, Express y Prisma sobre PostgreSQL en el backend, todo desplegado en Vercel.
+            </p>
+
+            <div class="feature-grid">
+              <div class="feature">
+                <h4>Tienda pública</h4>
+                <p>Home con categorías y destacados, catálogo con búsqueda, filtros, orden y paginación, ficha con galería y productos relacionados.</p>
+              </div>
+              <div class="feature">
+                <h4>Carrito y checkout</h4>
+                <p>Carrito persistente en el navegador y compra sin registro obligatorio. Confirmación con número <strong>PED-2026-00000</strong> y resumen.</p>
+              </div>
+              <div class="feature">
+                <h4>Panel de administración</h4>
+                <p>Login con JWT y roles, resumen de ventas, productos, categorías, pedidos, comprobante imprimible A4 y exportación a CSV.</p>
+              </div>
+              <div class="feature">
+                <h4>Pedidos por WhatsApp</h4>
+                <p>Al confirmar, el pedido completo —ítems, totales y entrega— se puede enviar al WhatsApp del negocio con un toque.</p>
+              </div>
+              <div class="feature">
+                <h4>Avisos en el momento</h4>
+                <p>Notificaciones push al celular y al escritorio cuando entra un pedido, incluso con la app cerrada.</p>
+              </div>
+              <div class="feature">
+                <h4>Respaldo y continuidad</h4>
+                <p>Dump diario automático con verificación y copia a la nube, más exportación JSON completa desde el panel.</p>
+              </div>
+            </div>
+
+            <p class="note">
+              El catálogo se migró desde la exportación de la plataforma anterior: categorías,
+              precios, ofertas, SKU y las fotos de cada producto, sin volver a cargar nada a mano.
+            </p>
+          </section>
+
+          <section class="case-block" id="recorrido">
+            <h2>El sitio por dentro</h2>
+
+            <div class="gallery">
+              <figure>
+                <div class="browser">
+                  <div class="browser__bar" aria-hidden="true">
+                    <span class="browser__dots"><i></i><i></i><i></i></span>
+                    <span class="browser__url">jms-distribuciones.vercel.app/catalogo</span>
+                  </div>
+                  <img class="browser__shot" src="../assets/img/tienda-catalogo.webp" width="1440" height="1100" loading="lazy"
+                       alt="Catálogo con filtros por categoría, buscador, orden y tarjetas de producto con precio y botón de compra.">
+                </div>
+                <figcaption><b>01</b> Catálogo: 434 productos, filtros por categoría, orden y paginación.</figcaption>
+              </figure>
+
+              <figure>
+                <div class="browser">
+                  <div class="browser__bar" aria-hidden="true">
+                    <span class="browser__dots"><i></i><i></i><i></i></span>
+                    <span class="browser__url">jms-distribuciones.vercel.app/producto/calavera-pop</span>
+                  </div>
+                  <img class="browser__shot" src="../assets/img/tienda-producto.webp" width="1440" height="1100" loading="lazy"
+                       alt="Ficha de producto con foto grande, precio, cantidad y botón para agregar al carrito.">
+                </div>
+                <figcaption><b>02</b> Ficha de producto: galería, precio, stock y consulta directa por WhatsApp.</figcaption>
+              </figure>
+
+              <figure>
+                <div class="browser">
+                  <div class="browser__bar" aria-hidden="true">
+                    <span class="browser__dots"><i></i><i></i><i></i></span>
+                    <span class="browser__url">jms-distribuciones.vercel.app/checkout</span>
+                  </div>
+                  <img class="browser__shot" src="../assets/img/tienda-checkout.webp" width="1416" height="1308" loading="lazy"
+                       alt="Checkout con datos de contacto, entrega y resumen del pedido, con el botón «Confirmar y enviar por WhatsApp».">
+                </div>
+                <figcaption><b>03</b> Checkout sin registro: el pedido se guarda y se envía por WhatsApp con todo el detalle.</figcaption>
+              </figure>
+
+              <figure>
+                <div class="browser">
+                  <div class="browser__bar" aria-hidden="true">
+                    <span class="browser__dots"><i></i><i></i><i></i></span>
+                    <span class="browser__url">jms-distribuciones.vercel.app/admin/productos</span>
+                  </div>
+                  <img class="browser__shot" src="../assets/img/tienda-admin.webp" width="1440" height="1192" loading="lazy"
+                       alt="Panel de administración: tabla de productos con categoría, precio, stock, estado y acciones.">
+                </div>
+                <figcaption><b>04</b> Panel: productos, categorías, pedidos y configuración, con permisos por rol.</figcaption>
+              </figure>
+            </div>
+
+            <h3>En el celular</h3>
+            <p>
+              Más de la mitad de los pedidos entran desde el teléfono, así que el catálogo se
+              probó a 390 px antes de publicarse: botones grandes, precios legibles y el carrito
+              siempre a mano.
+            </p>
+
+            <div class="gallery--phones">
+              <figure>
+                <div class="phone">
+                  <img src="../assets/img/tienda-mobile.webp" width="780" height="1688" loading="lazy"
+                       alt="Portada en el celular: logo, hero, botones y contadores de productos.">
+                </div>
+                <figcaption><b>05</b> Portada</figcaption>
+              </figure>
+              <figure>
+                <div class="phone">
+                  <img src="../assets/img/tienda-mobile-catalogo.webp" width="780" height="1688" loading="lazy"
+                       alt="Catálogo en el celular: buscador, orden, filtros y productos en dos columnas.">
+                </div>
+                <figcaption><b>06</b> Catálogo</figcaption>
+              </figure>
+              <figure>
+                <div class="phone">
+                  <img src="../assets/img/tienda-mobile-producto.webp" width="780" height="1688" loading="lazy"
+                       alt="Ficha de producto en el celular con foto, precio y selector de cantidad.">
+                </div>
+                <figcaption><b>07</b> Producto</figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <section class="case-block" id="decisiones">
+            <h2>Decisiones técnicas</h2>
+            <p>
+              Lo que define el proyecto no es la lista de tecnologías, sino las decisiones que
+              hubo que tomar para que funcionara sin servidor propio y sin mantenimiento diario.
+            </p>
+
+            <dl class="decisions">
+              <div class="decision">
+                <dt>Una sola función para toda la API</dt>
+                <dd>
+                  El frontend se sirve estático desde el CDN y cada ruta <code>/api/*</code> cae en
+                  una única función serverless. Menos piezas y menos costo; a cambio hay arranque en
+                  frío y un límite de 30 segundos por request que obligó a cuidar cada consulta.
+                </dd>
+              </div>
+              <div class="decision">
+                <dt>Prisma y Neon con conexiones acotadas</dt>
+                <dd>
+                  Cada instancia de la función abre su propia conexión, así que la base se configura
+                  con el pooler de Neon y un límite de una conexión por instancia. Con 434 productos
+                  y picos de tráfico, la base no se satura.
+                </dd>
+              </div>
+              <div class="decision">
+                <dt>Los totales se calculan en el servidor</dt>
+                <dd>
+                  El navegador manda qué y cuánto; el servidor busca precios y calcula. Cada ítem del
+                  pedido guarda el precio del momento: si mañana cambia el precio del producto, el
+                  pedido de ayer sigue diciendo la verdad.
+                </dd>
+              </div>
+              <div class="decision">
+                <dt>SEO sin servidor propio</dt>
+                <dd>
+                  Sitemap dinámico con los 434 productos, títulos y descripciones por página y Open
+                  Graph por producto. Publicar un producto nuevo lo deja indexable sin hacer nada más.
+                </dd>
+              </div>
+              <div class="decision">
+                <dt>Validación en capas</dt>
+                <dd>
+                  <code>express-validator</code> en la puerta, reglas de negocio en servicios y acceso
+                  a datos aislado en repositorios. Así la lógica se puede probar sin levantar HTTP y la
+                  API tiene 56 verificaciones automáticas que corren contra el servidor real.
+                </dd>
+              </div>
+            </dl>
+          </section>
+
+          <section class="case-block" id="resultados">
+            <h2>Resultados</h2>
+            <p>
+              El sitio está en producción, con HTTPS y CDN, y lo usa un comercio real todos los días.
+              Estos son los números que puedo mostrar del proyecto.
+            </p>
+
+            <div class="stats">
+              <div class="stat">
+                <p class="stat__n">434</p>
+                <p class="stat__l">productos publicados, con foto y precio</p>
+              </div>
+              <div class="stat">
+                <p class="stat__n">56</p>
+                <p class="stat__l">verificaciones automáticas sobre la API</p>
+              </div>
+              <div class="stat">
+                <p class="stat__n">1</p>
+                <p class="stat__l">proceso para todo el sitio: sin servidores que mantener</p>
+              </div>
+              <div class="stat">
+                <p class="stat__n">12</p>
+                <p class="stat__l">respaldos diarios conservados y verificados</p>
+              </div>
+            </div>
+
+            <p class="note">
+              El pago sigue siendo manual (efectivo o transferencia) y el panel permite marcarlo.
+              La API quedó preparada para enchufar una pasarela como MercadoPago cuando el negocio
+              lo decida.
+            </p>
+          </section>
+
+          <section class="case-block" id="aprendizajes">
+            <h2>Lo que haría distinto</h2>
+            <p>
+              Un proyecto terminado siempre enseña algo. Dos cosas las cambiaría si empezara hoy:
+            </p>
+            <ul class="plain">
+              <li>
+                <strong>Las fotos, en un bucket desde el día uno.</strong> Las subidas nuevas van a
+                Cloudinary, pero el catálogo importado quedó dentro del repositorio. Con un bucket
+                desde el principio, el despliegue pesaría menos y las fotos se podrían servir
+                redimensionadas según el dispositivo.
+              </li>
+              <li>
+                <strong>Pruebas en el navegador, no solo en la API.</strong> La API tiene 56
+                verificaciones, pero los flujos de compra los sigo probando a mano. Con Playwright
+                cubriendo carrito, checkout y panel, podría cambiar el frontend sin miedo.
+              </li>
+            </ul>
+          </section>
+
+          <div class="case-nav">
+            <a href="../index.html#proyectos">
+              <span class="k">Volver</span>
+              <span class="v">← Todos los proyectos</span>
+            </a>
+            <a class="case-nav__next" href="widgets-en-vivo.html">
+              <span class="k">Siguiente proyecto</span>
+              <span class="v">Widgets en vivo →</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <section class="section section--ink">
+    <div class="container contact">
+      <div>
+        <p class="eyebrow">Contacto</p>
+        <h2>¿Tenés un catálogo parecido?</h2>
+        <p class="contact__lede">
+          Si vendés por WhatsApp y querés que tus clientes armen el pedido solos, este es
+          exactamente el proyecto que sé hacer.
+        </p>
+        <div class="contact__actions">
+          <a class="btn btn--amber" href="https://wa.me/5492644196315?text=Hola%20Jeremias%2C%20vi%20el%20caso%20de%20Jm%27s%20Distribuciones%20y%20quiero%20algo%20parecido." target="_blank" rel="noopener">Hablemos por WhatsApp</a>
+          <a class="btn btn--ghost" href="mailto:JeremiasMestre1023@gmail.com?subject=Consulta%20por%20un%20cat%C3%A1logo%20online">Mandar un mail</a>
+        </div>
+      </div>
+      <div class="contact__card">
+        <div class="contact__row">
+          <span class="k">Sitio en vivo</span>
+          <a class="v" href="https://jms-distribuciones.vercel.app" target="_blank" rel="noopener">jms-distribuciones.vercel.app ↗</a>
+        </div>
+        <div class="contact__row">
+          <span class="k">Email</span>
+          <a class="v" href="mailto:JeremiasMestre1023@gmail.com">JeremiasMestre1023@gmail.com</a>
+        </div>
+        <div class="contact__row">
+          <span class="k">WhatsApp</span>
+          <a class="v" href="https://wa.me/5492644196315" target="_blank" rel="noopener">+54 9 264 419-6315</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>© <span data-year>2026</span> Jeremias Mestre. Hecho a mano con HTML, CSS y JavaScript.</p>
+    <p>
+      <a href="../index.html">Inicio</a> ·
+      <a href="widgets-en-vivo.html">Widgets en vivo</a> ·
+      <a href="https://github.com/AnasheiPanas" target="_blank" rel="noopener">GitHub</a>
+    </p>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

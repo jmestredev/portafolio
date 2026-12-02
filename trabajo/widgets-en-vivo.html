@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Widgets en vivo para League of Legends — caso de estudio · Jeremias Mestre</title>
+<meta name="description" content="Dos widgets a medida en HTML, CSS y JavaScript: pick & ban y marcador de partida en vivo, integrados en un panel de control.">
+<link rel="canonical" href="https://anasheipanas.github.io/portafolio/trabajo/widgets-en-vivo.html">
+<meta name="theme-color" content="#0b2b22">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_AR">
+<meta property="og:title" content="Widgets en vivo para League of Legends">
+<meta property="og:description" content="Pick & ban y marcador de partida en tiempo real, sin librerías. Caso de estudio.">
+<meta property="og:image" content="https://anasheipanas.github.io/portafolio/assets/img/overlay-partida.webp">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Saltar al contenido</a>
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="../index.html" aria-label="Jeremias Mestre — inicio">
+      <span class="brand__mark" aria-hidden="true">JM</span>
+      <span>
+        <span class="brand__name">Jeremias Mestre</span>
+        <span class="brand__role">Desarrollo web full-stack</span>
+      </span>
+    </a>
+
+    <nav aria-label="Principal">
+      <ul class="nav__links">
+        <li><a href="../index.html#proyectos">Proyectos</a></li>
+        <li><a href="../index.html#servicios">Servicios</a></li>
+        <li><a href="../index.html#proceso">Proceso</a></li>
+        <li><a href="../index.html#sobre-mi">Sobre mí</a></li>
+      </ul>
+    </nav>
+
+    <a class="btn btn--ghost nav__cta" href="../index.html#contacto">Hablemos <span class="arrow" aria-hidden="true">→</span></a>
+
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú">
+      <span></span>
+    </button>
+  </div>
+
+  <div class="nav__drawer" id="menu-movil">
+    <a href="../index.html#proyectos">Proyectos</a>
+    <a href="../index.html#servicios">Servicios</a>
+    <a href="../index.html#proceso">Proceso</a>
+    <a href="../index.html#sobre-mi">Sobre mí</a>
+    <a class="btn btn--amber" href="../index.html#contacto">Hablemos</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <article>
+    <header class="case-hero">
+      <div class="container">
+        <div class="case-hero__top">
+          <a class="case-hero__back" href="../index.html#proyectos"><span aria-hidden="true">←</span> Proyectos</a>
+          <span aria-hidden="true">/</span>
+          <span>Caso de estudio</span>
+        </div>
+
+        <h1>Widgets en vivo para League&nbsp;of&nbsp;Legends</h1>
+        <p class="case-hero__lede">
+          Dos pantallas que muestran la partida mientras se juega: pick &amp; ban con temporizador
+          y el marcador con los diez jugadores, KDA, farmeo e ítems. HTML, CSS y JavaScript puro,
+          dentro de un panel de control.
+        </p>
+
+        <dl class="case-meta">
+          <div>
+            <dt>Tipo</dt>
+            <dd>Proyecto propio</dd>
+          </div>
+          <div>
+            <dt>Año</dt>
+            <dd>2026</dd>
+          </div>
+          <div>
+            <dt>Rol</dt>
+            <dd>Diseño, desarrollo e integración</dd>
+          </div>
+          <div>
+            <dt>Stack</dt>
+            <dd>HTML · CSS · JavaScript</dd>
+          </div>
+          <div>
+            <dt>Estado</dt>
+            <dd>En uso</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="container case-cover">
+        <figure class="cover-shot">
+          <img src="../assets/img/overlay-partida.webp" width="1600" height="900"
+               alt="Marcador en vivo: dos columnas, aliados y enemigos, con cinco jugadores cada una, KDA, farmeo, nivel e ítems.">
+          <figcaption><b>Marcador de partida.</b> Diez jugadores, KDA, farmeo, nivel e ítems, con el jugador propio destacado.</figcaption>
+        </figure>
+      </div>
+    </header>
+
+    <div class="container section--tight">
+      <div class="case-body">
+        <aside class="case-side" aria-label="Contenido del caso">
+          <p class="case-side__title">En esta página</p>
+          <ol>
+            <li><a href="#idea">La idea</a></li>
+            <li><a href="#pantallas">Las dos pantallas</a></li>
+            <li><a href="#como-funciona">Cómo funciona</a></li>
+            <li><a href="#decisiones">Decisiones</a></li>
+            <li><a href="#resultado">Resultado</a></li>
+          </ol>
+        </aside>
+
+        <div class="case-content">
+
+          <section class="case-block" id="idea">
+            <h2>La idea</h2>
+            <p>
+              Uso un panel de control personal que muestra widgets en el celular: el estado de la
+              PC, la música, los procesos, la agenda. Los widgets que vienen de fábrica son
+              genéricos, y para seguir una partida de League of Legends no alcanzan: quería ver,
+              de un vistazo y sin mirar la pantalla de la PC, quién eligió qué y cómo va cada uno.
+            </p>
+            <p>
+              Así que armé dos widgets propios. El panel no sabe nada de League of Legends: recibe
+              datos y dibuja un HTML. Todo lo demás lo resolví adentro de cada widget.
+            </p>
+          </section>
+
+          <section class="case-block" id="pantallas">
+            <h2>Las dos pantallas</h2>
+
+            <div class="gallery">
+              <figure>
+                <img src="../assets/img/overlay-draft.webp" width="1600" height="900" loading="lazy"
+                     alt="Pantalla de pick and ban: temporizador de 30 segundos, dos columnas con aliados y enemigos, rol y campeón elegido.">
+                <figcaption><b>01</b> Pick &amp; ban: los diez jugadores, su rol, el campeón elegido y cuánto falta.</figcaption>
+              </figure>
+
+              <figure>
+                <img src="../assets/img/overlay-detalle.webp" width="1600" height="488" loading="lazy"
+                     alt="Detalle del marcador: nombre, KDA, farmeo, nivel, botas y los seis ítems de cada jugador.">
+                <figcaption><b>02</b> Detalle: KDA, farmeo (CS), nivel, botas y los seis ítems de cada jugador.</figcaption>
+              </figure>
+            </div>
+
+            <p class="note">
+              Las capturas están tomadas con datos de ejemplo. Los nombres que aparecen son de
+              jugadores y no están asociados a ninguna cuenta real del proyecto.
+            </p>
+          </section>
+
+          <section class="case-block" id="como-funciona">
+            <h2>Cómo funciona</h2>
+
+            <dl class="decisions">
+              <div class="decision">
+                <dt>Los datos llegan de afuera</dt>
+                <dd>
+                  El widget no consulta nada: recibe un JSON con el estado de la partida y lo
+                  dibuja. Un puente local lee el estado del cliente del juego y lo publica contra
+                  la API del panel (<code>127.0.0.1</code>), así que no hace falta ninguna cuenta
+                  ni conexión externa.
+                </dd>
+              </div>
+              <div class="decision">
+                <dt>Las imágenes vienen del CDN de Riot</dt>
+                <dd>
+                  Los íconos de campeón, hechizo e ítem salen de Data Dragon con la versión fijada.
+                  Si una imagen no carga, el widget cae a un recuadro con la inicial: nunca queda un
+                  hueco roto a mitad de la partida.
+                </dd>
+              </div>
+              <div class="decision">
+                <dt>Escala a cualquier pantalla</dt>
+                <dd>
+                  Todo está medido en <code>vh</code> y resuelto con grid y flex: el mismo archivo se
+                  ve bien en un celular angosto y en una tablet, sin media queries por dispositivo.
+                </dd>
+              </div>
+              <div class="decision">
+                <dt>Un archivo, sin dependencias</dt>
+                <dd>
+                  Cada widget es un único HTML con su CSS y su JavaScript adentro. No hay build, no
+                  hay npm, no hay frameworks: se pega el archivo en el panel y funciona.
+                </dd>
+              </div>
+            </dl>
+          </section>
+
+          <section class="case-block" id="decisiones">
+            <h2>Decisiones</h2>
+            <p>
+              La restricción manda: un widget vive dentro de un panel ajeno, en una pantalla
+              chica, y se actualiza durante una partida. Cada decisión salió de ahí.
+            </p>
+            <ul class="plain">
+              <li>
+                <strong>Nada de frameworks.</strong> Cargar React para dibujar diez filas sería
+                absurdo: el widget tiene que aparecer instantáneo cada vez que se abre.
+              </li>
+              <li>
+                <strong>Estados vacíos cuidados.</strong> La mayor parte del tiempo no hay partida.
+                En vez de una pantalla en blanco, el widget dice qué está esperando.
+              </li>
+              <li>
+                <strong>Colores y tipografía del juego.</strong> El dorado, el azul y el rojo de la
+                interfaz de League no son capricho: el widget tiene que leerse como parte del juego.
+              </li>
+              <li>
+                <strong>Variantes sin duplicar lógica.</strong> Los temas alternativos cambian
+                variables de CSS, no el HTML: un solo archivo, varias pieles.
+              </li>
+            </ul>
+          </section>
+
+          <section class="case-block" id="resultado">
+            <h2>Resultado</h2>
+            <div class="stats">
+              <div class="stat">
+                <p class="stat__n">2</p>
+                <p class="stat__l">pantallas: pick &amp; ban y partida</p>
+              </div>
+              <div class="stat">
+                <p class="stat__n">&lt; 8 KB</p>
+                <p class="stat__l">por widget, con HTML, CSS y JS incluidos</p>
+              </div>
+              <div class="stat">
+                <p class="stat__n">0</p>
+                <p class="stat__l">dependencias y cero pasos de compilación</p>
+              </div>
+              <div class="stat">
+                <p class="stat__n">10</p>
+                <p class="stat__l">jugadores con datos actualizados en vivo</p>
+              </div>
+            </div>
+
+            <p class="mt">
+              Lo que demuestra este proyecto es lo mismo que aparece en un sitio de cliente:
+              entender un formato de datos ajeno, diseñar una interfaz que se lea rápido y
+              resolverlo con lo mínimo indispensable.
+            </p>
+          </section>
+
+          <div class="case-nav">
+            <a href="jms-distribuciones.html">
+              <span class="k">Proyecto anterior</span>
+              <span class="v">← Jm's Distribuciones</span>
+            </a>
+            <a class="case-nav__next" href="../index.html#contacto">
+              <span class="k">Siguiente paso</span>
+              <span class="v">Hablemos →</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <section class="section section--ink">
+    <div class="container contact">
+      <div>
+        <p class="eyebrow">Contacto</p>
+        <h2>¿Necesitás una interfaz así?</h2>
+        <p class="contact__lede">
+          Si tenés datos que hoy viven en una planilla, en un sistema viejo o en una API y
+          necesitás mostrarlos de forma clara, eso también es desarrollo web.
+        </p>
+        <div class="contact__actions">
+          <a class="btn btn--amber" href="https://wa.me/5492644196315?text=Hola%20Jeremias%2C%20vi%20los%20widgets%20en%20vivo%20y%20quiero%20consultarte%20por%20algo%20parecido." target="_blank" rel="noopener">Hablemos por WhatsApp</a>
+          <a class="btn btn--ghost" href="mailto:JeremiasMestre1023@gmail.com?subject=Consulta%20desde%20el%20portafolio">Mandar un mail</a>
+        </div>
+      </div>
+      <div class="contact__card">
+        <div class="contact__row">
+          <span class="k">Email</span>
+          <a class="v" href="mailto:JeremiasMestre1023@gmail.com">JeremiasMestre1023@gmail.com</a>
+        </div>
+        <div class="contact__row">
+          <span class="k">WhatsApp</span>
+          <a class="v" href="https://wa.me/5492644196315" target="_blank" rel="noopener">+54 9 264 419-6315</a>
+        </div>
+        <div class="contact__row">
+          <span class="k">GitHub</span>
+          <a class="v" href="https://github.com/AnasheiPanas" target="_blank" rel="noopener">AnasheiPanas ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>© <span data-year>2026</span> Jeremias Mestre. Hecho a mano con HTML, CSS y JavaScript.</p>
+    <p>
+      <a href="../index.html">Inicio</a> ·
+      <a href="jms-distribuciones.html">Jm's Distribuciones</a> ·
+      <a href="https://github.com/AnasheiPanas" target="_blank" rel="noopener">GitHub</a>
+    </p>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js"></script>
+</body>
+</html>
